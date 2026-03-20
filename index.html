@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Declan's Garden — A Man. A Dream. A Trowel.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #2c1810;
+    --bark: #5c3d2e;
+    --moss: #4a5e3a;
+    --sage: #8a9e72;
+    --petal: #c9a87c;
+    --cream: #f5ede0;
+    --mist: #e8ddd0;
+    --rouge: #8b3a3a;
+    --gold: #c4a35a;
+    --ink: #1a1208;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%234a5e3a'/%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    position: relative;
+    background: linear-gradient(160deg, var(--soil) 0%, #1a0f08 40%, var(--bark) 100%);
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(74,94,58,0.15) 0%, transparent 70%);
+  }
+
+  /* Decorative botanical lines */
+  .hero-vines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.12;
+  }
+  .hero-vines svg { width: 100%; height: 100%; }
+
+  nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    border-bottom: 1px solid rgba(196,163,90,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+  }
+
+  nav ul a {
+    color: var(--mist);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+
+  nav ul a:hover { opacity: 1; color: var(--gold); }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem 4rem 6rem;
+    gap: 4rem;
+  }
+
+  .hero-text { animation: fadeUp 1.2s ease both; }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 40px;
+    background: var(--sage);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--petal);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+    opacity: 0.85;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--gold);
+    color: var(--soil);
+    padding: 1rem 2.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .hero-cta:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .hero-image-wrap {
+    position: relative;
+    animation: fadeUp 1.2s ease 0.3s both;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-img-frame {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 3/4;
+    border: 1px solid rgba(196,163,90,0.3);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bark), var(--soil));
+  }
+
+  /* Placeholder silhouette for hero */
+  .hero-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-placeholder svg {
+    width: 75%;
+    opacity: 0.35;
+    margin-bottom: 0;
+  }
+
+  .hero-placeholder-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.8;
+    opacity: 0.6;
+  }
+
+  .img-caption {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--sage);
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .hero-stat-strip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(196,163,90,0.08);
+    border-top: 1px solid rgba(196,163,90,0.2);
+    display: flex;
+    z-index: 10;
+  }
+
+  .hero-stat {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(196,163,90,0.15);
+  }
+
+  .hero-stat:last-child { border-right: none; }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-top: 0.25rem;
+  }
+
+  /* ========== TRAGEDY SECTION ========== */
+  .tragedy {
+    background: var(--cream);
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tragedy::before {
+    content: '"';
+    position: absolute;
+    top: -2rem;
+    left: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    color: var(--mist);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .tragedy-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .tragedy-left { position: relative; z-index: 1; }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--soil);
+    margin-bottom: 2rem;
+  }
+
+  h2 em { font-style: italic; color: var(--rouge); }
+
+  .tragedy-text p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--bark);
+    margin-bottom: 1.5rem;
+  }
+
+  .pull-quote {
+    border-left: 3px solid var(--gold);
+    padding-left: 2rem;
+    margin: 3rem 0;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--soil);
+    line-height: 1.6;
+  }
+
+  .tragedy-right {
+    padding-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .info-card {
+    border: 1px solid rgba(92,61,46,0.2);
+    padding: 2.5rem;
+    position: relative;
+    background: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+
+  .info-card:hover { transform: translateX(6px); box-shadow: -6px 6px 24px rgba(0,0,0,0.08); }
+  .info-card:hover::before { transform: scaleY(1); }
+
+  .info-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--soil);
+    margin-bottom: 0.75rem;
+  }
+
+  .info-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--bark);
+  }
+
+  /* ========== GALLERY ========== */
+  .gallery-section {
+    background: var(--soil);
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .gallery-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+
+  .gallery-header h2 { color: var(--cream); }
+  .gallery-header p {
+    color: var(--petal);
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    opacity: 0.8;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    max-width: 1300px;
+    margin: 0 auto 1rem;
+  }
+
+  .gallery-grid + .gallery-grid { margin-top: 1rem; }
+
+  .gallery-item {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--bark), rgba(92,61,46,0.5));
+    border: 1px solid rgba(196,163,90,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-item:hover { transform: scale(1.03); z-index: 2; }
+
+  .gallery-item::after {
+    content: '+ Add Photo';
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(196,163,90,0.4);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .gallery-note {
+    text-align: center;
+    margin-top: 3rem;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--sage);
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  /* ========== SERVICES ========== */
+  .services {
+    background: var(--mist);
+    padding: 8rem 4rem;
+  }
+
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+
+  .services-header h2 { color: var(--soil); }
+  .services-header p {
+    font-style: italic;
+    color: var(--bark);
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid rgba(92,61,46,0.2);
+  }
+
+  .service-item {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(92,61,46,0.2);
+    border-bottom: 1px solid rgba(92,61,46,0.2);
+    transition: background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-item:nth-child(3n) { border-right: none; }
+  .service-item:nth-last-child(-n+3) { border-bottom: none; }
+
+  .service-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--soil);
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+    z-index: 0;
+  }
+
+  .service-item:hover::before { transform: translateY(0); }
+  .service-item:hover .service-name, .service-item:hover .service-desc { color: var(--cream); }
+  .service-item:hover .service-num { color: var(--gold); opacity: 1; }
+
+  .service-item > * { position: relative; z-index: 1; }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--bark);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.3s, opacity 0.3s;
+  }
+
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--soil);
+    margin-bottom: 0.75rem;
+    transition: color 0.3s;
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--bark);
+    transition: color 0.3s;
+  }
+
+  /* ========== TESTIMONIALS ========== */
+  .testimonials {
+    background: var(--bark);
+    padding: 6rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonials h2 { color: var(--cream); margin-bottom: 3rem; }
+
+  .testimonial-track {
+    display: flex;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .testimonial {
+    flex: 1;
+    min-width: 280px;
+    max-width: 450px;
+    padding: 2.5rem;
+    border: 1px solid rgba(196,163,90,0.25);
+    text-align: left;
+    position: relative;
+    background: rgba(0,0,0,0.15);
+  }
+
+  .testimonial::before {
+    content: '❝';
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.4;
+    display: block;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .testimonial p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--mist);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ========== CONTACT ========== */
+  .contact {
+    background: linear-gradient(135deg, var(--soil) 0%, #1a0f08 100%);
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '✿';
+    position: absolute;
+    font-size: 30rem;
+    color: rgba(74,94,58,0.06);
+    right: -5rem;
+    top: -5rem;
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact h2 { color: var(--cream); margin-bottom: 1rem; }
+  .contact-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--petal);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    opacity: 0.8;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .contact-item {
+    border: 1px solid rgba(196,163,90,0.2);
+    padding: 2rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--gold);
+    background: rgba(196,163,90,0.05);
+  }
+
+  .contact-item-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .contact-item-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-item-value {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--cream);
+    font-size: 1rem;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 1.2rem 3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .contact-btn:hover {
+    background: var(--gold);
+    color: var(--soil);
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(196,163,90,0.15);
+  }
+
+  .footer-logo {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(245,237,224,0.35);
+    letter-spacing: 0.1em;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .hero-content { grid-template-columns: 1fr; padding: 2rem; }
+    .tragedy-inner { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 2rem; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .services-header { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav { padding: 1.5rem 2rem; }
+    nav ul { display: none; }
+    .hero-stat-strip { flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-vines">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <path d="M0,400 Q200,200 400,350 T800,300 T1200,400" stroke="#4a5e3a" stroke-width="1.5" fill="none"/>
+      <path d="M0,600 Q300,400 600,500 T1200,450" stroke="#4a5e3a" stroke-width="1" fill="none"/>
+      <circle cx="200" cy="250" r="3" fill="#c4a35a"/>
+      <circle cx="600" cy="350" r="2" fill="#c4a35a"/>
+      <circle cx="900" cy="280" r="3" fill="#c4a35a"/>
+      <path d="M150,200 Q180,180 200,220 Q220,180 250,200" stroke="#4a5e3a" stroke-width="1.5" fill="none"/>
+      <path d="M700,300 Q730,280 750,320 Q770,280 800,300" stroke="#4a5e3a" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+
+  <nav>
+    <div class="nav-logo">Declan's Garden</div>
+    <ul>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Est. 2019 — After Everything Fell Apart</div>
+      <h1>
+        Where Gardens
+        <em>Come to Life,</em>
+        As Nature Intended.
+      </h1>
+      <p class="hero-subtitle">
+        One man. One dream. An unfortunate series of financial events. 
+        Declan tends your garden with the full force of his dignity 
+        — and very little else.
+      </p>
+      <a href="#contact" class="hero-cta">Book Declan Today →</a>
+    </div>
+
+    <div class="hero-image-wrap">
+      <div class="hero-img-frame">
+        <div class="hero-placeholder">
+          <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stylized gardener silhouette -->
+            <ellipse cx="100" cy="45" rx="28" ry="33" fill="rgba(196,163,90,0.5)"/>
+            <rect x="72" y="78" width="56" height="90" rx="8" fill="rgba(196,163,90,0.4)"/>
+            <rect x="48" y="82" width="22" height="70" rx="10" fill="rgba(196,163,90,0.35)"/>
+            <rect x="130" y="82" width="22" height="70" rx="10" fill="rgba(196,163,90,0.35)"/>
+            <rect x="75" y="168" width="22" height="90" rx="10" fill="rgba(196,163,90,0.35)"/>
+            <rect x="103" y="168" width="22" height="90" rx="10" fill="rgba(196,163,90,0.35)"/>
+            <!-- Trowel -->
+            <line x1="130" y1="140" x2="170" y2="110" stroke="rgba(196,163,90,0.6)" stroke-width="3"/>
+            <ellipse cx="175" cy="107" rx="8" ry="14" fill="rgba(196,163,90,0.5)" transform="rotate(35, 175, 107)"/>
+            <!-- Leaf crown -->
+            <path d="M80,20 Q90,5 100,15 Q110,0 120,15 Q115,5 100,12 Q85,5 80,20" fill="rgba(74,94,58,0.6)"/>
+          </svg>
+          <div class="hero-placeholder-text">
+            Hero image<br>coming soon
+          </div>
+        </div>
+      </div>
+      <p class="img-caption">Declan. Unburdened. Available Tuesdays and most Saturdays.</p>
+    </div>
+  </div>
+
+  <div class="hero-stat-strip">
+    <div class="hero-stat">
+      <span class="hero-stat-num">847</span>
+      <span class="hero-stat-label">Gardens Tended</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">12</span>
+      <span class="hero-stat-label">Noise Complaints</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">0</span>
+      <span class="hero-stat-label">Regrets</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">★4.9</span>
+      <span class="hero-stat-label">Avg. Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRAGEDY / STORY ===== -->
+<section class="tragedy" id="story">
+  <div class="tragedy-inner">
+    <div class="tragedy-left reveal">
+      <div class="section-label">— The Story of Declan</div>
+      <h2>
+        A Man Stripped of
+        <em>Everything</em>
+        But His Love of Horticulture
+      </h2>
+      <div class="tragedy-text">
+        <p>
+          Declan James did not choose this life. He had a house in Surrey, 
+          a Volvo, a timeshare in Tuscany, and a thriving accounts management career. 
+          Then, on a grey Thursday in March 2019, all of it departed — 
+          the house, the Volvo, the Tuscany timeshare — 
+          leaving behind only a trowel, a modest patch of dignity, 
+          and an inexplicable talent for begonias.
+        </p>
+        <div class="pull-quote">
+          "I lost everything. But the soil — the soil never judged me."
+          <span style="display:block; font-size:0.75rem; margin-top:0.75rem; color: var(--gold); font-style:normal; letter-spacing:0.1em; text-transform:uppercase;">— Declan, 2021 Interview with the Parish Newsletter</span>
+        </div>
+        <p>
+          What began as a desperate measure — tending neighbours' gardens 
+          in exchange for soup and the occasional kind word — 
+          grew into something unexpected: a calling. A philosophy. 
+          A modest but thriving enterprise that asks only that you 
+          accept Declan as nature intended him to be.
+        </p>
+        <p>
+          The nudity, Declan insists, is not the point. 
+          The point is the roses. The nudity is simply what happened 
+          when the last of his gardening clothes were repossessed 
+          alongside the Volvo, and he discovered, much to his surprise, 
+          that the hydrangeas didn't mind at all.
+        </p>
+      </div>
+    </div>
+
+    <div class="tragedy-right reveal">
+      <div class="info-card">
+        <span class="info-card-icon">🌿</span>
+        <h3>Fully Insured</h3>
+        <p>Declan is covered by a bespoke horticultural policy that took three insurers 
+        and considerable correspondence to arrange. Your garden is protected. Declan is, 
+        technically, also protected — though he considers it secondary to the petunias.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-card-icon">🏆</span>
+        <h3>Award Winning (Once)</h3>
+        <p>Recipient of the 2022 Dorset Amateur Horticulture Society's "Most Committed Newcomer" 
+        trophy — presented, notably, at a ceremony Declan attended clothed, 
+        as a gesture of respect for the buffet.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-card-icon">🌹</span>
+        <h3>Specialising in the Romantic</h3>
+        <p>Roses, climbing ivy, wisteria, secret garden restoration, 
+        and anything that might make a widow on a warm afternoon feel that 
+        life has, against all odds, retained a certain poetry to it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label" style="color: var(--sage);">— The Garden Portfolio</div>
+    <h2>Where Declan Has Worked<br><em style="color:var(--gold); font-style:italic;">His Magic</em></h2>
+    <p>Ten gardens. Ten transformations. One recurring subject who asked to be cropped out of all but three.</p>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+  </div>
+
+  <p class="gallery-note reveal">📷 Your garden photos will appear here. Declan requests no flash photography during active weeding.</p>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <h2>What Declan<br>Offers the<br><em>Discerning Garden</em></h2>
+      <p>Each service is delivered with care, precision, and the quiet melancholy of a man 
+      who once had a pension and now has something far more interesting: 
+      complete freedom from the constraints of modern attire.</p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <span class="service-icon">🌸</span>
+        <div class="service-name">The Full Garden Experience</div>
+        <p class="service-desc">A comprehensive session: planting, pruning, weeding, edging, and a closing meditation 
+        beside your most flourishing bloom. Declan brings his own kneeling mat.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <span class="service-icon">✂️</span>
+        <div class="service-name">Hedge & Topiary</div>
+        <p class="service-desc">Precise, sculptural, dignified. Declan approaches your topiary 
+        with the focused energy of a man who has very little left to lose and everything to prove 
+        to a hedge.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <span class="service-icon">🌱</span>
+        <div class="service-name">Seasonal Planting</div>
+        <p class="service-desc">Spring bulbs, summer bedding, autumn preparation. 
+        Declan aligns his calendar to the seasons in a way that suggests he 
+        has long since abandoned the concept of bank holidays.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <span class="service-icon">💧</span>
+        <div class="service-name">Irrigation & Watering Systems</div>
+        <p class="service-desc">Declan installs and maintains irrigation systems with 
+        the methodical precision of someone who once managed quarterly forecasting 
+        and now applies those skills exclusively to drip rates.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <span class="service-icon">🍂</span>
+        <div class="service-name">The Twilight Tidy</div>
+        <p class="service-desc">An evening service, conducted with discretion, 
+        for clients who prefer Declan's work to occur after the neighbours 
+        have drawn their curtains. A popular option.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">06</div>
+        <span class="service-icon">🌿</span>
+        <div class="service-name">Garden Consultations</div>
+        <p class="service-desc">Declan will walk your garden in full professional attire 
+        and discuss long-term vision, soil health, and planting strategy. 
+        The attire is non-negotiable for consultations. He has a blazer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="section-label" style="color: var(--sage); text-align:center; margin-bottom:1rem;">— What Clients Say</div>
+  <h2>Verdicts From the <em style="font-style:italic; color:var(--gold);">Garden Gate</em></h2>
+
+  <div class="testimonial-track reveal">
+    <div class="testimonial">
+      <p>"I was initially concerned. My neighbour was less concerned than I expected. 
+      The roses have never looked better and I have stopped apologising to the postman."</p>
+      <div class="testimonial-author">— Margaret H., Dorset</div>
+    </div>
+    <div class="testimonial">
+      <p>"Declan transformed our garden into something from a Keats poem. 
+      I did not expect to be moved to tears by a begonia bed. I was moved to tears by the begonia bed."</p>
+      <div class="testimonial-author">— Richard & Fiona T., Somerset</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="color: var(--sage);">— Book Declan</div>
+    <h2>Begin Your<br>Garden's Second Act</h2>
+    <p class="contact-subtitle">
+      Declan is available for consultation, quotation, and gentle conversation 
+      about where your garden's life might go from here.
+    </p>
+
+    <div class="contact-grid reveal">
+      <div class="contact-item">
+        <span class="contact-item-icon">📞</span>
+        <div class="contact-item-label">Telephone</div>
+        <div class="contact-item-value">+44 (0)7xxx xxxxxx</div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">✉️</span>
+        <div class="contact-item-label">Electronic Mail</div>
+        <div class="contact-item-value">declan@declansgarden.co.uk</div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">📍</span>
+        <div class="contact-item-label">Service Area</div>
+        <div class="contact-item-value">Dorset, Somerset & environs</div>
+      </div>
+    </div>
+
+    <button class="contact-btn">Send Declan a Message ✿</button>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Declan's Garden — Established in Adversity, 2019</div>
+  <div class="footer-copy">© 2026 Declan James Horticultural Services. All rights reserved. No photography without prior arrangement.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
